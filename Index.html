@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bach Flower Remedy Consultation | Healer Geetha</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Lato:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --lavender:     #b8a9d9;
+      --lavender-lt:  #e8e2f5;
+      --lavender-dk:  #7a6aa8;
+      --gold:         #c9a84c;
+      --gold-lt:      #f0dfa0;
+      --cream:        #faf7f2;
+      --cream-dk:     #f0ead8;
+      --text-dark:    #2a2035;
+      --text-mid:     #4a3f5c;
+      --text-muted:   #8a7fa0;
+      --teal:         #5abab5;
+      --white:        #ffffff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── DECORATIVE FLORAL SVG BACKGROUNDS ── */
+    .floral-top-left, .floral-top-right,
+    .floral-bot-left, .floral-bot-right {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+
+    /* ── HERO SECTION ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      background: linear-gradient(160deg, #f5f0ff 0%, #faf7f2 45%, #f0ead8 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 60px 24px;
+    }
+
+    /* teal border frame */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 16px;
+      border: 2px solid var(--teal);
+      border-radius: 4px;
+      pointer-events: none;
+      opacity: 0.6;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 22px;
+      border: 1px solid var(--teal);
+      border-radius: 3px;
+      pointer-events: none;
+      opacity: 0.3;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 560px;
+    }
+
+    .hero-badge {
+      font-family: 'Lato', sans-serif;
+      font-weight: 400;
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.2s;
+    }
+
+    .hero-title {
+      font-family: 'Cinzel', serif;
+      font-weight: 600;
+      font-size: clamp(2.6rem, 7vw, 4.4rem);
+      line-height: 1.12;
+      color: var(--text-dark);
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 0.4s;
+    }
+
+    .hero-subtitle {
+      font-family: 'Cinzel', serif;
+      font-weight: 400;
+      font-size: clamp(1rem, 3vw, 1.35rem);
+      color: var(--lavender-dk);
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 0.55s;
+    }
+
+    .hero-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.65s;
+    }
+    .hero-divider span { width: 60px; height: 1px; background: var(--gold); display: block; }
+    .hero-divider svg { width: 14px; height: 14px; fill: var(--gold); }
+
+    .hero-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 3vw, 1.5rem);
+      color: var(--gold);
+      margin-bottom: 36px;
+      line-height: 1.5;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.75s;
+    }
+
+    .hero-benefits {
+      list-style: none;
+      margin-bottom: 40px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.9s;
+    }
+    .hero-benefits li {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+      color: var(--text-mid);
+      padding: 5px 0;
+      letter-spacing: 0.5px;
+    }
+    .hero-benefits li::before {
+      content: '✦';
+      color: var(--lavender-dk);
+      font-size: 0.65rem;
+      margin-right: 10px;
+      vertical-align: middle;
+    }
+
+    .hero-healer {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      color: var(--text-mid);
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 1s;
+    }
+    .hero-healer strong { font-weight: 600; color: var(--text-dark); }
+
+    .hero-org {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 30px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 1.05s;
+    }
+
+    .hero-certified {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 1.1s;
+    }
+
+    .hero-cta-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 1.2s;
+    }
+
+    .cta-label {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .cta-phone {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.6rem, 5vw, 2.4rem);
+      font-weight: 600;
+      color: var(--text-dark);
+      letter-spacing: 3px;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .cta-phone:hover { color: var(--lavender-dk); }
+
+    .cta-btn {
+      display: inline-block;
+      padding: 14px 38px;
+      background: var(--lavender-dk);
+      color: var(--white);
+      font-family: 'Lato', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: background 0.3s, transform 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .cta-btn:hover { background: var(--teal); transform: translateY(-2px); }
+
+    .hero-footer-quote {
+      margin-top: 38px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--teal);
+      letter-spacing: 1px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 1.35s;
+    }
+
+    /* ── SERVICES SECTION ── */
+    .services {
+      background: var(--white);
+      padding: 90px 24px;
+      text-align: center;
+    }
+
+    .section-eyebrow {
+      font-family: 'Lato', sans-serif;
+      font-size: 10px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      color: var(--text-dark);
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .section-line {
+      width: 50px;
+      height: 1px;
+      background: var(--gold);
+      margin: 0 auto 50px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 28px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--cream);
+      border: 1px solid var(--lavender-lt);
+      border-radius: 4px;
+      padding: 36px 24px;
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+    .card:hover {
+      box-shadow: 0 8px 32px rgba(184,169,217,0.25);
+      transform: translateY(-4px);
+    }
+
+    .card-icon {
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      color: var(--lavender-dk);
+      margin-bottom: 10px;
+    }
+
+    .card-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      color: var(--text-mid);
+      line-height: 1.7;
+    }
+
+    /* ── ABOUT SECTION ── */
+    .about {
+      background: linear-gradient(135deg, #f5f0ff 0%, #faf7f2 100%);
+      padding: 90px 24px;
+      text-align: center;
+    }
+
+    .about-inner {
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .about-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.2rem, 3vw, 1.65rem);
+      color: var(--text-mid);
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+
+    .about-quote span { color: var(--gold); }
+
+    .about-text {
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.9;
+      margin-bottom: 28px;
+    }
+
+    /* ── CONTACT SECTION ── */
+    .contact {
+      background: var(--text-dark);
+      padding: 90px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(184,169,217,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .contact .section-eyebrow { color: var(--lavender); }
+    .contact .section-title { color: var(--white); }
+    .contact .section-line { background: var(--gold); }
+
+    .contact-phone {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: 4px;
+      margin-bottom: 10px;
+      text-decoration: none;
+      display: block;
+      transition: color 0.3s;
+    }
+    .contact-phone:hover { color: var(--lavender); }
+
+    .contact-sub {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 40px;
+    }
+
+    .contact-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--gold-lt);
+      margin-top: 40px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #1a1326;
+      padding: 24px;
+      text-align: center;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* ── CHATBOT WIDGET ── */
+    #chat-toggle {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      width: 64px; height: 64px;
+      background: var(--lavender-dk);
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 28px rgba(122,106,168,0.5);
+      z-index: 1000;
+      transition: background 0.3s, transform 0.25s, box-shadow 0.3s;
+    }
+    #chat-toggle:hover { background: var(--teal); transform: scale(1.1); box-shadow: 0 8px 32px rgba(90,186,181,0.5); }
+    #chat-toggle svg { width: 28px; height: 28px; fill: white; }
+    #chat-notif {
+      position: absolute; top: 6px; right: 6px;
+      width: 12px; height: 12px;
+      background: #e05a5a;
+      border-radius: 50%;
+      border: 2px solid white;
+      display: none;
+    }
+    #chat-notif.active { display: block; animation: pulse-notif 1.5s ease-in-out infinite; }
+
+    #chat-bubble {
+      position: fixed;
+      bottom: 104px; right: 28px;
+      background: var(--lavender-dk);
+      color: white;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.88rem;
+      padding: 9px 18px;
+      border-radius: 20px 20px 4px 20px;
+      z-index: 999;
+      pointer-events: none;
+      transition: opacity 0.4s;
+      white-space: nowrap;
+      box-shadow: 0 4px 16px rgba(122,106,168,0.35);
+    }
+
+    #chatbox {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      width: 360px;
+      max-height: 580px;
+      background: var(--white);
+      border-radius: 20px 20px 6px 20px;
+      box-shadow: 0 20px 70px rgba(42,32,53,0.22);
+      z-index: 1001;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateY(16px);
+      opacity: 0;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+    #chatbox.chat-open { opacity: 1; transform: translateY(0); }
+
+    .chat-avatar {
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .status-dot {
+      display: inline-block;
+      width: 7px; height: 7px;
+      background: #7ee8b0;
+      border-radius: 50%;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .chat-progress-wrap {
+      padding: 8px 16px 4px;
+      background: var(--lavender-lt);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .chat-progress-bar {
+      flex: 1; height: 4px;
+      background: rgba(122,106,168,0.2);
+      border-radius: 2px; overflow: hidden;
+    }
+    .chat-progress-fill {
+      height: 100%;
+      background: var(--lavender-dk);
+      border-radius: 2px;
+      width: 0%;
+      transition: width 0.5s ease;
+    }
+    .chat-progress-label {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.68rem;
+      color: var(--lavender-dk);
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    .chat-messages {
+      flex: 1; overflow-y: auto;
+      padding: 16px 14px 8px;
+      display: flex; flex-direction: column; gap: 10px;
+      background: #faf8ff;
+      scroll-behavior: smooth;
+    }
+    .chat-messages::-webkit-scrollbar { width: 4px; }
+    .chat-messages::-webkit-scrollbar-thumb { background: var(--lavender-lt); border-radius: 2px; }
+
+    .msg {
+      max-width: 84%;
+      padding: 10px 14px;
+      font-size: 0.83rem;
+      line-height: 1.6;
+    }
+    .msg-bot {
+      background: var(--white);
+      color: var(--text-dark);
+      border-radius: 4px 16px 16px 16px;
+      border: 1px solid var(--lavender-lt);
+      align-self: flex-start;
+      box-shadow: 0 2px 8px rgba(184,169,217,0.12);
+    }
+    .msg-user {
+      background: linear-gradient(135deg, var(--lavender-dk), #9b8cc8);
+      color: white;
+      border-radius: 16px 4px 16px 16px;
+      align-self: flex-end;
+    }
+
+    .typing-indicator {
+      display: flex; align-items: center; gap: 4px;
+      padding: 10px 16px;
+      background: #faf8ff;
+      opacity: 0;
+      height: 0;
+      overflow: hidden;
+      transition: opacity 0.2s, height 0.2s;
+    }
+    .typing-indicator.visible { opacity: 1; height: 36px; }
+    .typing-indicator span {
+      width: 7px; height: 7px;
+      background: var(--lavender);
+      border-radius: 50%;
+      animation: typing-bounce 1.2s ease-in-out infinite;
+    }
+    .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+    .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+
+    .chat-options {
+      display: flex; flex-wrap: wrap; gap: 7px;
+      padding: 8px 14px 6px;
+      background: #faf8ff;
+    }
+    .chat-opt-btn {
+      background: white;
+      border: 1.5px solid var(--lavender);
+      color: var(--lavender-dk);
+      font-family: 'Lato', sans-serif;
+      font-size: 0.75rem;
+      padding: 6px 13px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
+    }
+    .chat-opt-btn:hover {
+      background: var(--lavender-dk);
+      color: white;
+      border-color: var(--lavender-dk);
+      transform: translateY(-1px);
+    }
+
+    .chat-input-area {
+      padding: 10px 12px;
+      border-top: 1px solid var(--lavender-lt);
+      display: flex; gap: 8px;
+      background: white;
+      align-items: center;
+    }
+    .chat-input {
+      flex: 1;
+      border: 1.5px solid var(--lavender-lt);
+      border-radius: 22px;
+      padding: 9px 16px;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.82rem;
+      color: var(--text-dark);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: #faf8ff;
+    }
+    .chat-input:focus {
+      border-color: var(--lavender-dk);
+      box-shadow: 0 0 0 3px rgba(122,106,168,0.12);
+    }
+    .chat-send {
+      width: 40px; height: 40px;
+      background: var(--lavender-dk);
+      border: none; border-radius: 50%;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s, transform 0.15s;
+      flex-shrink: 0;
+    }
+    .chat-send:hover { background: var(--teal); transform: scale(1.08); }
+    .chat-send svg { width: 16px; height: 16px; fill: white; }
+
+    /* ── ANIMATIONS ── */
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes typing-bounce {
+      0%, 60%, 100% { transform: translateY(0); }
+      30% { transform: translateY(-6px); }
+    }
+    @keyframes pulse-notif {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.7; }
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 480px) {
+      #chatbox { width: calc(100vw - 24px); right: 12px; bottom: 12px; }
+      #chat-toggle { bottom: 16px; right: 16px; }
+      #chat-bubble { right: 16px; bottom: 90px; }
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script>emailjs.init("1tt9Y2J9zp9nGCfiD");</script>
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+
+  <!-- Top-left floral -->
+  <svg class="floral-top-left" style="top:-20px;left:-20px;width:220px;height:220px;" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="80" cy="80" rx="55" ry="75" fill="#c3b4e8" opacity="0.35" transform="rotate(-30 80 80)"/>
+    <ellipse cx="80" cy="80" rx="45" ry="65" fill="#b8a9d9" opacity="0.3" transform="rotate(20 80 80)"/>
+    <ellipse cx="80" cy="80" rx="50" ry="70" fill="#d4c8f0" opacity="0.25" transform="rotate(70 80 80)"/>
+    <ellipse cx="80" cy="80" rx="48" ry="68" fill="#c3b4e8" opacity="0.2" transform="rotate(120 80 80)"/>
+    <circle cx="80" cy="80" r="14" fill="#f0dfa0" opacity="0.7"/>
+    <circle cx="80" cy="80" r="7" fill="#c9a84c" opacity="0.6"/>
+    <!-- small accent flower -->
+    <ellipse cx="155" cy="50" rx="22" ry="30" fill="#e8e2f5" opacity="0.4" transform="rotate(-15 155 50)"/>
+    <ellipse cx="155" cy="50" rx="20" ry="28" fill="#d4c8f0" opacity="0.3" transform="rotate(45 155 50)"/>
+    <circle cx="155" cy="50" r="7" fill="#f0dfa0" opacity="0.5"/>
+    <!-- leaf stems -->
+    <path d="M90 145 Q110 120 130 100" stroke="#8fbb8f" stroke-width="1.5" fill="none" opacity="0.5"/>
+    <path d="M85 150 Q100 130 115 115" stroke="#8fbb8f" stroke-width="1" fill="none" opacity="0.35"/>
+    <ellipse cx="125" cy="108" rx="16" ry="9" fill="#a8d4a8" opacity="0.35" transform="rotate(-40 125 108)"/>
+    <ellipse cx="112" cy="120" rx="12" ry="7" fill="#b8ddb8" opacity="0.3" transform="rotate(-20 112 120)"/>
+    <!-- wheat/grain sprigs -->
+    <path d="M160 90 Q165 80 170 70" stroke="#d4b870" stroke-width="1" fill="none" opacity="0.4"/>
+    <ellipse cx="170" cy="70" rx="5" ry="9" fill="#e8d090" opacity="0.4" transform="rotate(-10 170 70)"/>
+    <ellipse cx="166" cy="78" rx="4" ry="7" fill="#e0c878" opacity="0.35"/>
+  </svg>
+
+  <!-- Top-right floral -->
+  <svg class="floral-top-right" style="top:-20px;right:-20px;width:220px;height:220px;" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="140" cy="80" rx="55" ry="75" fill="#e8dff5" opacity="0.4" transform="rotate(30 140 80)"/>
+    <ellipse cx="140" cy="80" rx="45" ry="65" fill="#ddd4f0" opacity="0.35" transform="rotate(-20 140 80)"/>
+    <ellipse cx="140" cy="80" rx="50" ry="70" fill="#ede8f8" opacity="0.25" transform="rotate(-70 140 80)"/>
+    <circle cx="140" cy="80" r="14" fill="#f5edd0" opacity="0.7"/>
+    <circle cx="140" cy="80" r="7" fill="#d4b05c" opacity="0.6"/>
+    <path d="M130 145 Q110 125 95 105" stroke="#8fbb8f" stroke-width="1.5" fill="none" opacity="0.5"/>
+    <ellipse cx="98" cy="108" rx="14" ry="8" fill="#a8d4a8" opacity="0.35" transform="rotate(40 98 108)"/>
+    <path d="M60 80 Q55 70 50 60" stroke="#d4b870" stroke-width="1" fill="none" opacity="0.4"/>
+    <ellipse cx="50" cy="60" rx="5" ry="9" fill="#e8d090" opacity="0.4" transform="rotate(10 50 60)"/>
+  </svg>
+
+  <!-- Bottom-left floral -->
+  <svg class="floral-bot-left" style="bottom:-20px;left:-20px;width:200px;height:200px;" viewBox="0 0 200 200" fill="none">
+    <ellipse cx="80" cy="120" rx="48" ry="65" fill="#b8a9d9" opacity="0.3" transform="rotate(-20 80 120)"/>
+    <ellipse cx="80" cy="120" rx="42" ry="60" fill="#c8bae8" opacity="0.25" transform="rotate(40 80 120)"/>
+    <circle cx="80" cy="120" r="12" fill="#f0dfa0" opacity="0.6"/>
+    <path d="M90 50 Q100 70 95 90" stroke="#8fbb8f" stroke-width="1.5" fill="none" opacity="0.45"/>
+    <ellipse cx="95" cy="88" rx="14" ry="8" fill="#a8d4a8" opacity="0.35" transform="rotate(-30 95 88)"/>
+  </svg>
+
+  <!-- Bottom-right floral -->
+  <svg class="floral-bot-right" style="bottom:-20px;right:-20px;width:200px;height:200px;" viewBox="0 0 200 200" fill="none">
+    <ellipse cx="120" cy="120" rx="48" ry="65" fill="#c3b4e8" opacity="0.32" transform="rotate(20 120 120)"/>
+    <ellipse cx="120" cy="120" rx="42" ry="60" fill="#d4c8f0" opacity="0.22" transform="rotate(-40 120 120)"/>
+    <circle cx="120" cy="120" r="12" fill="#f5edd0" opacity="0.6"/>
+    <circle cx="120" cy="120" r="6" fill="#c9a84c" opacity="0.5"/>
+    <path d="M115 50 Q105 70 108 88" stroke="#8fbb8f" stroke-width="1.5" fill="none" opacity="0.4"/>
+    <ellipse cx="108" cy="86" rx="13" ry="8" fill="#b8ddb8" opacity="0.35" transform="rotate(30 108 86)"/>
+  </svg>
+
+  <div class="hero-inner">
+    <p class="hero-badge">Certified Bach Flower Practitioner</p>
+
+    <h1 class="hero-title">BACH<br>FLOWER<br>REMEDY</h1>
+    <p class="hero-subtitle">Consultation</p>
+
+    <div class="hero-divider">
+      <span></span>
+      <svg viewBox="0 0 20 20"><path d="M10 2 L11.8 7.8 L18 7.8 L13 11.2 L14.8 17 L10 13.6 L5.2 17 L7 11.2 L2 7.8 L8.2 7.8 Z"/></svg>
+      <span></span>
+    </div>
+
+    <p class="hero-tagline">Your emotions deserve a natural touch</p>
+
+    <ul class="hero-benefits">
+      <li>Release Fear &amp; Anxiety</li>
+      <li>Boost Confidence &amp; Inner Peace</li>
+      <li>Improve Sleep &amp; Relationships</li>
+      <li>Restore Emotional Harmony</li>
+      <li>Support for Diabetes &amp; Elevated Blood Pressure</li>
+    </ul>
+
+    <p class="hero-healer"><strong>Healer Geetha</strong></p>
+    <p class="hero-org">Sri Arangan Astro</p>
+    <p class="hero-certified"><em>Certified Consultation Available</em></p>
+
+    <div class="hero-cta-wrap">
+      <span class="cta-label">Call / WhatsApp</span>
+      <a class="cta-phone" href="tel:+919585028842">95850 28842</a>
+      <button class="cta-btn" onclick="openChat()">Book a Consultation</button>
+    </div>
+
+    <p class="hero-footer-quote">Let Nature Heal Your Heart</p>
+  </div>
+</section>
+
+<!-- ══ SERVICES ══ -->
+<section class="services">
+  <p class="section-eyebrow reveal">What We Heal</p>
+  <h2 class="section-title reveal">Areas of Healing</h2>
+  <div class="section-line reveal"></div>
+
+  <div class="cards-grid">
+    <div class="card reveal">
+      <div class="card-icon">🌸</div>
+      <p class="card-title">Emotional Balance</p>
+      <p class="card-text">Release deep-rooted fear, anxiety, and emotional blocks that hold you back from living fully.</p>
+    </div>
+    <div class="card reveal">
+      <div class="card-icon">✨</div>
+      <p class="card-title">Inner Confidence</p>
+      <p class="card-text">Reconnect with your inner strength, boost self-worth and rediscover your natural confidence.</p>
+    </div>
+    <div class="card reveal">
+      <div class="card-icon">🌙</div>
+      <p class="card-title">Sleep &amp; Rest</p>
+      <p class="card-text">Gentle flower remedies to calm an overactive mind and restore deep, peaceful sleep patterns.</p>
+    </div>
+    <div class="card reveal">
+      <div class="card-icon">💛</div>
+      <p class="card-title">Relationships</p>
+      <p class="card-text">Heal emotional wounds, open the heart, and nurture healthier bonds with those around you.</p>
+    </div>
+    <div class="card reveal">
+      <div class="card-icon">🩸</div>
+      <p class="card-title">Blood Sugar Support</p>
+      <p class="card-text">Holistic support for managing stress-linked blood sugar elevation through emotional wellness.</p>
+    </div>
+    <div class="card reveal">
+      <div class="card-icon">🌬️</div>
+      <p class="card-title">Sinus &amp; Sleep Issues</p>
+      <p class="card-text">Address the emotional root causes of chronic sinus discomfort and disrupted rest.</p>
+    </div>
+    <div class="card reveal">
+      <div class="card-icon">💓</div>
+      <p class="card-title">Elevated Blood Pressure</p>
+      <p class="card-text">Gentle flower remedies to ease stress, tension, and the emotional patterns that contribute to hypertension.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ABOUT ══ -->
+<section class="about">
+  <div class="about-inner">
+    <p class="section-eyebrow reveal">About the Practice</p>
+    <h2 class="section-title reveal">The Healing Philosophy</h2>
+    <div class="section-line reveal"></div>
+
+    <p class="about-quote reveal">
+      "True healing begins when the <span>heart finds peace</span> and the mind finds stillness."
+    </p>
+    <p class="about-text reveal">
+      Bach Flower Remedies are a gentle, natural system of healing discovered by Dr. Edward Bach in the 1930s. Working with 38 flower essences, each remedy addresses a specific emotional state — not a symptom, but the feeling behind it.
+    </p>
+    <p class="about-text reveal">
+      Healer Geetha has been a certified Bach Flower practitioner since 2020, offering personalised consultations that listen deeply to your emotional world and guide you gently back to harmony.
+    </p>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section class="contact">
+  <p class="section-eyebrow reveal">Reach Out</p>
+  <h2 class="section-title reveal">Begin Your Healing</h2>
+  <div class="section-line reveal"></div>
+
+  <a class="contact-phone reveal" href="tel:+919585028842">95850 28842</a>
+  <p class="contact-sub reveal">Call or WhatsApp · Healer Geetha</p>
+
+  <button class="cta-btn reveal" onclick="openChat()" style="margin-top:8px;">
+    Book via Chatbot
+  </button>
+
+  <p class="contact-tagline reveal" style="margin-top:48px;">Let Nature Heal Your Heart</p>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  © 2025 Healer Geetha · Sri Arangan Astro · Bach Flower Remedy Consultation
+</footer>
+
+<!-- ══ CHAT BUBBLE ══ -->
+<div id="chat-bubble">Need guidance? Chat with us 🌸</div>
+
+<!-- ══ CHAT TOGGLE BUTTON ══ -->
+<button id="chat-toggle" onclick="openChat()" aria-label="Open consultation chatbot">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M20 2H4a2 2 0 00-2 2v18l4-4h14a2 2 0 002-2V4a2 2 0 00-2-2z"/>
+  </svg>
+  <span id="chat-notif"></span>
+</button>
+
+<!-- ══ CHATBOX ══ -->
+<div id="chatbox" role="dialog" aria-label="Consultation chatbot">
+
+  <!-- Header -->
+  <div class="chat-header">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="chat-avatar">🌸</div>
+      <div>
+        <div class="chat-header-name">Healer Geetha</div>
+        <div class="chat-header-status">
+          <span class="status-dot"></span>Bach Flower Consultation
+        </div>
+      </div>
+    </div>
+    <button class="chat-close" onclick="closeChat()" aria-label="Close chat">✕</button>
+  </div>
+
+  <!-- Progress bar -->
+  <div class="chat-progress-wrap">
+    <div class="chat-progress-bar">
+      <div class="chat-progress-fill" id="progress-fill"></div>
+    </div>
+    <div class="chat-progress-label" id="progress-label">Step 1 of 5</div>
+  </div>
+
+  <!-- Messages -->
+  <div class="chat-messages" id="chat-messages"></div>
+
+  <!-- Typing indicator -->
+  <div class="typing-indicator" id="typing-indicator">
+    <span></span><span></span><span></span>
+  </div>
+
+  <!-- Quick option buttons -->
+  <div id="chat-options" class="chat-options"></div>
+
+  <!-- Input row -->
+  <div class="chat-input-area" id="chat-input-area">
+    <input class="chat-input" id="chat-input" type="text"
+      placeholder="Type your answer…" autocomplete="off"
+      onkeydown="if(event.key==='Enter') sendMsg()"/>
+    <button class="chat-send" id="chat-send-btn" onclick="sendMsg()" aria-label="Send">
+      <svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>
+    </button>
+  </div>
+
+</div>
+
+<script>
+// ── SCROLL REVEAL ──
+const revealEls = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
+}, { threshold: 0.12 });
+revealEls.forEach(el => revealObs.observe(el));
+
+// ── CHAT BUBBLE AUTO-HIDE ──
+setTimeout(() => {
+  const b = document.getElementById('chat-bubble');
+  if (b) { b.style.opacity = '0'; setTimeout(() => b.style.display = 'none', 400); }
+}, 5000);
+
+// ── NOTIFICATION DOT ──
+setTimeout(() => {
+  const n = document.getElementById('chat-notif');
+  if (n) n.classList.add('active');
+}, 2000);
+
+// ══════════════════════════════════════════
+//  CHATBOT — PHASE 3
+// ══════════════════════════════════════════
+
+const STEPS = [
+  {
+    key: 'name',
+    ask: "Namaste 🙏\n\nWelcome to Healer Geetha's Bach Flower Remedy consultation.\n\nMay I know your good name?",
+    type: 'text',
+    placeholder: 'Your full name…',
+    validate: v => v.trim().length < 2 ? "Please share your full name 🌸" : null
+  },
+  {
+    key: 'gender',
+    ask: "Thank you, {name} 🌸\n\nCould you please share your gender?",
+    type: 'options',
+    options: ['Female 🙋‍♀️', 'Male 🙋‍♂️', 'Prefer not to say']
+  },
+  {
+    key: 'age',
+    ask: "Wonderful! And may I know your age?",
+    type: 'text',
+    placeholder: 'e.g. 34',
+    validate: v => {
+      const n = parseInt(v);
+      if (isNaN(n) || n < 1 || n > 120) return "Please enter a valid age (e.g. 34)";
+      return null;
+    }
+  },
+  {
+    key: 'phone',
+    ask: "Please share your WhatsApp number 📱\n\nHealer Geetha will reach out to you personally on this number.",
+    type: 'text',
+    placeholder: 'e.g. 98765 43210',
+    validate: v => {
+      const digits = v.replace(/\D/g, '');
+      if (digits.length < 10) return "Please enter a valid 10-digit WhatsApp number 🙏";
+      return null;
+    }
+  },
+  {
+    key: 'suffering',
+    ask: "Almost done! 🌿\n\nWhat is the nature of your concern? You may choose from below or type your own.",
+    type: 'options_or_text',
+    placeholder: 'Describe your concern in your own words…',
+    options: [
+      'Anxiety & Fear', 'Sleep Disorders', 'Low Confidence',
+      'Stress & Burnout', 'Sinus Issues', 'Blood Sugar (Diabetes)',
+      'Blood Pressure', 'Relationship Issues', 'Other'
+    ]
+  }
+];
+
+const patientData = {};
+let currentStep = 0;
+let isTyping = false;
+
+// ── OPEN / CLOSE ──
+function openChat() {
+  const box = document.getElementById('chatbox');
+  const toggle = document.getElementById('chat-toggle');
+  const bubble = document.getElementById('chat-bubble');
+  box.style.display = 'flex';
+  box.classList.add('chat-open');
+  toggle.style.display = 'none';
+  if (bubble) bubble.style.display = 'none';
+  const notif = document.getElementById('chat-notif');
+  if (notif) notif.classList.remove('active');
+  if (currentStep === 0 && document.getElementById('chat-messages').children.length === 0) {
+    setTimeout(() => showBotMsg(STEPS[0].ask), 500);
+    setTimeout(() => { setupStep(0); updateProgress(0); }, 1000);
+  }
+}
+
+function closeChat() {
+  const box = document.getElementById('chatbox');
+  box.classList.remove('chat-open');
+  setTimeout(() => { box.style.display = 'none'; }, 280);
+  document.getElementById('chat-toggle').style.display = 'flex';
+}
+
+// ── PROGRESS BAR ──
+function updateProgress(stepIdx) {
+  const pct = Math.round((stepIdx / STEPS.length) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-label').textContent =
+    stepIdx >= STEPS.length ? 'Complete ✓' : 'Step ' + (stepIdx + 1) + ' of ' + STEPS.length;
+}
+
+// ── TYPING INDICATOR ──
+function showTyping() {
+  const t = document.getElementById('typing-indicator');
+  t.classList.add('visible');
+  isTyping = true;
+}
+function hideTyping() {
+  const t = document.getElementById('typing-indicator');
+  t.classList.remove('visible');
+  isTyping = false;
+}
+
+// ── MESSAGES ──
+function showBotMsg(text, delay) {
+  return new Promise(resolve => {
+    showTyping();
+    setTimeout(() => {
+      hideTyping();
+      const msgs = document.getElementById('chat-messages');
+      const d = document.createElement('div');
+      d.className = 'msg msg-bot';
+      d.style.whiteSpace = 'pre-line';
+      d.textContent = text;
+      d.style.opacity = '0';
+      d.style.transform = 'translateY(8px)';
+      msgs.appendChild(d);
+      msgs.scrollTop = msgs.scrollHeight;
+      requestAnimationFrame(() => {
+        d.style.transition = 'opacity 0.3s, transform 0.3s';
+        d.style.opacity = '1';
+        d.style.transform = 'translateY(0)';
+      });
+      resolve();
+    }, delay || 900);
+  });
+}
+
+function showUserMsg(text) {
+  const msgs = document.getElementById('chat-messages');
+  const d = document.createElement('div');
+  d.className = 'msg msg-user';
+  d.textContent = text;
+  d.style.opacity = '0';
+  d.style.transform = 'translateY(8px)';
+  msgs.appendChild(d);
+  msgs.scrollTop = msgs.scrollHeight;
+  requestAnimationFrame(() => {
+    d.style.transition = 'opacity 0.25s, transform 0.25s';
+    d.style.opacity = '1';
+    d.style.transform = 'translateY(0)';
+  });
+}
+
+// ── SETUP STEP INPUT ──
+function setupStep(i) {
+  if (i >= STEPS.length) return;
+  const s = STEPS[i];
+  const inp = document.getElementById('chat-input');
+  const sendBtn = document.getElementById('chat-send-btn');
+  const opts = document.getElementById('chat-options');
+  const inputArea = document.getElementById('chat-input-area');
+  opts.innerHTML = '';
+
+  if (s.type === 'options') {
+    inputArea.style.display = 'none';
+    s.options.forEach(o => {
+      const btn = document.createElement('button');
+      btn.className = 'chat-opt-btn';
+      btn.textContent = o;
+      btn.onclick = () => processAnswer(o.replace(/\s[\u{1F300}-\u{1FAFF}]|[\u{1F300}-\u{1FAFF}]/gu, '').trim());
+      opts.appendChild(btn);
+    });
+  } else if (s.type === 'options_or_text') {
+    inputArea.style.display = 'flex';
+    inp.placeholder = s.placeholder || 'Type here…';
+    inp.value = '';
+    s.options.forEach(o => {
+      const btn = document.createElement('button');
+      btn.className = 'chat-opt-btn';
+      btn.textContent = o;
+      btn.onclick = () => processAnswer(o);
+      opts.appendChild(btn);
+    });
+    setTimeout(() => inp.focus(), 200);
+  } else {
+    inputArea.style.display = 'flex';
+    inp.placeholder = s.placeholder || 'Type here…';
+    inp.value = '';
+    setTimeout(() => inp.focus(), 200);
+  }
+}
+
+// ── SEND / PROCESS ──
+function sendMsg() {
+  const inp = document.getElementById('chat-input');
+  const val = inp.value.trim();
+  if (!val || isTyping) return;
+  inp.value = '';
+  processAnswer(val);
+}
+
+function processAnswer(val) {
+  if (currentStep >= STEPS.length || isTyping) return;
+  const s = STEPS[currentStep];
+
+  // Validate
+  if (s.validate) {
+    const err = s.validate(val);
+    if (err) {
+      showBotMsg(err, 300);
+      return;
+    }
+  }
+
+  // Record and show user message
+  patientData[s.key] = val;
+  showUserMsg(val);
+
+  // Clear options
+  document.getElementById('chat-options').innerHTML = '';
+  document.getElementById('chat-input-area').style.display = 'none';
+
+  currentStep++;
+  updateProgress(currentStep);
+
+  if (currentStep < STEPS.length) {
+    const nextAsk = STEPS[currentStep].ask
+      .replace('{name}', patientData.name || '');
+    setTimeout(() => {
+      showBotMsg(nextAsk).then(() => setupStep(currentStep));
+    }, 300);
+  } else {
+    setTimeout(() => showSummary(), 300);
+  }
+}
+
+// ── FINAL SUMMARY ──
+function showSummary() {
+  document.getElementById('chat-input-area').style.display = 'none';
+  document.getElementById('chat-options').innerHTML = '';
+
+  const confirmMsg =
+    "Thank you so much, " + patientData.name + " 🙏\n\n" +
+    "Here is a summary of your details:\n\n" +
+    "👤  Name: " + patientData.name + "\n" +
+    "⚧   Gender: " + patientData.gender + "\n" +
+    "🎂  Age: " + patientData.age + "\n" +
+    "📱  WhatsApp: " + patientData.phone + "\n" +
+    "💬  Concern: " + patientData.suffering + "\n\n" +
+    "Healer Geetha will personally reach out to you on WhatsApp very soon.\n\n" +
+    "🌸 May nature bring you peace, balance, and healing.";
+
+  showBotMsg(confirmMsg, 800).then(() => {
+    const opts = document.getElementById('chat-options');
+
+    // ── PHASE 4: EmailJS Notification to Geetha ──
+    const templateParams = {
+      to_email:        'flowermedtrichygeetha@gmail.com',
+      to_name:         'Healer Geetha',
+      patient_name:    patientData.name,
+      patient_gender:  patientData.gender,
+      patient_age:     patientData.age,
+      patient_phone:   patientData.phone,
+      patient_concern: patientData.suffering,
+      whatsapp_link:   'https://wa.me/919585028842'
+    };
+
+    // Show sending status in chat
+    const statusMsg = document.createElement('div');
+    statusMsg.className = 'msg msg-bot';
+    statusMsg.style.whiteSpace = 'pre-line';
+    statusMsg.style.opacity = '0.7';
+    statusMsg.style.fontSize = '0.75rem';
+    statusMsg.textContent = '📧 Sending your details to Healer Geetha…';
+    document.getElementById('chat-messages').appendChild(statusMsg);
+    document.getElementById('chat-messages').scrollTop = 99999;
+
+    emailjs.send('service_gpna7ot', 'template_kk02c9k', templateParams)
+      .then(() => {
+        statusMsg.textContent = '✅ Details sent! Healer Geetha has been notified.';
+        statusMsg.style.opacity = '1';
+      })
+      .catch(() => {
+        statusMsg.textContent = '⚠️ Auto-notification unavailable. Please call or WhatsApp directly: 95850 28842';
+        statusMsg.style.opacity = '1';
+      });
+
+    // Restart button
+    const btn = document.createElement('button');
+    btn.className = 'chat-opt-btn';
+    btn.textContent = '🔄 Start a new enquiry';
+    btn.onclick = restartChat;
+    opts.appendChild(btn);
+
+    // WhatsApp direct link button
+    const waBtn = document.createElement('button');
+    waBtn.className = 'chat-opt-btn';
+    waBtn.textContent = '💬 WhatsApp Geetha directly';
+    waBtn.onclick = () => window.open('https://wa.me/919585028842?text=Hi%20Healer%20Geetha%2C%20I%20just%20submitted%20my%20consultation%20request%20on%20your%20website.', '_blank');
+    opts.appendChild(waBtn);
+  });
+}
+
+// ── RESTART ──
+function restartChat() {
+  currentStep = 0;
+  Object.keys(patientData).forEach(k => delete patientData[k]);
+  document.getElementById('chat-messages').innerHTML = '';
+  document.getElementById('chat-options').innerHTML = '';
+  document.getElementById('chat-input').value = '';
+  updateProgress(0);
+  setTimeout(() => showBotMsg(STEPS[0].ask), 400);
+  setTimeout(() => setupStep(0), 1400);
+}
+</script>
+
+</html>
